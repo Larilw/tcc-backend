@@ -55,7 +55,7 @@ Requisitos de `docs/requisitos/requisitos.md`; specs em `docs/especificacoes/`.
 
 Decisões e ações fora dos RFs que bloqueiam ou afetam o desenvolvimento.
 
-- [ ] Completar a estrutura base do projeto na branch `chore/setup-projeto`, antes do primeiro RF que usa banco: configuração por variáveis de ambiente, conexão assíncrona, Alembic, Dockerfile e `docker-compose` (RNF-02 a RNF-05, RNF-09). Já existem: app FastAPI mínimo, pytest, cobertura e Ruff (branch `chore/ativa-ci`).
+- [x] Completar a estrutura base do projeto (branch `chore/setup-projeto`): configuração por variáveis de ambiente com `.env.example`, CORS configurável, prefixo `/api/v1`, sessão assíncrona com o PostGIS, Alembic com a migração 0001 (extensão PostGIS), banco PostGIS separado para testes (`tcc_test`, via `TEST_DATABASE_URL`), Dockerfile e `docker-compose` (RNF-02 a RNF-05, RNF-09). Concluída em 26/12/2026.
 - [x] Ativar o CI: `.github/workflows/ci.yml` roda Ruff (lint e formatação) e pytest com cobertura ≥ 80% em todo PR e push na `main`; passo provisório removido em 26/12/2026.
 - [x] No GitHub: ativar "Allow auto-merge" e deixar só "Allow squash merging" (merge commit e rebase merging desligados; título do squash = título do PR). Aplicado em 26/12/2026.
 - [x] No GitHub: proteger a `main` (ruleset "Proteção da main": PR obrigatório sem aprovação, só squash, verificação "Lint e testes" obrigatória com branch atualizada, sem force push nem exclusão, sem bypass). Criado em 26/12/2026.
@@ -74,3 +74,4 @@ Decisões e ações fora dos RFs que bloqueiam ou afetam o desenvolvimento.
 | 26/12/2026 | Workflow de CI pré-configurado (PR #1) | `c438ca4` |
 | 26/12/2026 | Projeto migrado para Python 3.15 (PR #2) | `dfcc70c` |
 | 26/12/2026 | Regras de perguntas e proteção da main (PR #3) | `24d7eb2` |
+| 26/12/2026 | CI ativado com dependências, Ruff e pytest (PR #4) | `6c281fd` |
