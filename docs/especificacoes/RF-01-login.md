@@ -2,13 +2,13 @@
 
 | Campo | Valor |
 |---|---|
-| Status | Em desenvolvimento |
+| Status | Concluída |
 | Requisito | RF-01 |
 | Regras de negócio | RN-04, RN-05, RN-17 |
 | Requisitos não funcionais | RNF-02, RNF-04, RNF-06, RNF-07, RNF-09 |
 | Depende de | Nenhum |
 | Branch | `feat/RF-01-login` |
-| PR | — |
+| PR | [#8](https://github.com/Larilw/tcc-backend/pull/8) |
 
 ## 1. Objetivo
 
@@ -103,19 +103,19 @@ Permitir que Admin e Gestor entrem na plataforma com e-mail e senha e recebam um
 
 ## 7. Critérios de pronto
 
-- [ ] CA-01 — Dado um usuário ativo, quando faz login com e-mail e senha certos, então recebe 200 com access token e refresh token, e o refresh fica gravado só como hash.
-- [ ] CA-02 — Dado e-mail com maiúsculas diferentes das gravadas, quando faz login com a senha certa, então entra (D-09).
-- [ ] CA-03 — Dado e-mail inexistente, senha errada ou usuário inativo, quando faz login, então recebe 401 com a mesma mensagem nos três casos (D-08, RN-04).
-- [ ] CA-04 — Dado 5 falhas em 15 minutos para um e-mail, quando tenta de novo, mesmo com a senha certa, então recebe 429; passados 15 minutos da última falha, consegue entrar, mesmo que tenha tentado durante o bloqueio (RN-17, D-34).
-- [ ] CA-05 — Dado falhas anteriores, quando faz login com sucesso, então as falhas daquele e-mail são zeradas (RN-17).
-- [ ] CA-06 — Dado e-mail inexistente, quando erra 5 vezes, então também recebe 429 (RN-17).
-- [ ] CA-07 — Dado access token válido, quando chama `/auth/me`, então recebe id, nome, e-mail e papel.
-- [ ] CA-08 — Dado access token de usuário desativado depois da emissão, quando chama `/auth/me`, então recebe 401 (D-12).
-- [ ] CA-09 — Dado token ausente, malformado, com assinatura errada ou expirado, quando chama `/auth/me`, então recebe 401.
-- [ ] CA-10 — Dado um Gestor, quando acessa uma rota protegida pela dependência de Admin, então recebe 403.
-- [ ] Todos os testes da seção 8 passam.
-- [ ] Lint (Ruff) sem erros e cobertura total ≥ 80% (RNF-15, RNF-16).
-- [ ] Endpoints aparecem corretos na documentação OpenAPI, na tag "Autenticação", com o esquema Bearer em `/auth/me` e os erros documentados (D-33).
+- [x] CA-01 — Dado um usuário ativo, quando faz login com e-mail e senha certos, então recebe 200 com access token e refresh token, e o refresh fica gravado só como hash.
+- [x] CA-02 — Dado e-mail com maiúsculas diferentes das gravadas, quando faz login com a senha certa, então entra (D-09).
+- [x] CA-03 — Dado e-mail inexistente, senha errada ou usuário inativo, quando faz login, então recebe 401 com a mesma mensagem nos três casos (D-08, RN-04).
+- [x] CA-04 — Dado 5 falhas em 15 minutos para um e-mail, quando tenta de novo, mesmo com a senha certa, então recebe 429; passados 15 minutos da última falha, consegue entrar, mesmo que tenha tentado durante o bloqueio (RN-17, D-34).
+- [x] CA-05 — Dado falhas anteriores, quando faz login com sucesso, então as falhas daquele e-mail são zeradas (RN-17).
+- [x] CA-06 — Dado e-mail inexistente, quando erra 5 vezes, então também recebe 429 (RN-17).
+- [x] CA-07 — Dado access token válido, quando chama `/auth/me`, então recebe id, nome, e-mail e papel.
+- [x] CA-08 — Dado access token de usuário desativado depois da emissão, quando chama `/auth/me`, então recebe 401 (D-12).
+- [x] CA-09 — Dado token ausente, malformado, com assinatura errada ou expirado, quando chama `/auth/me`, então recebe 401.
+- [x] CA-10 — Dado um Gestor, quando acessa uma rota protegida pela dependência de Admin, então recebe 403.
+- [x] Todos os testes da seção 8 passam.
+- [x] Lint (Ruff) sem erros e cobertura total ≥ 80% (RNF-15, RNF-16).
+- [x] Endpoints aparecem corretos na documentação OpenAPI, na tag "Autenticação", com o esquema Bearer em `/auth/me` e os erros documentados (D-33).
 
 ## 8. Testes
 
