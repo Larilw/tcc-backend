@@ -20,6 +20,23 @@
 - Mensagens de commit em português, no imperativo e curtas.
 - Antes de abrir um PR: testes e lint locais passando (se falharem, corrija antes).
 
+### Branches
+- `main` é sempre estável: código só entra por PR, e o PR só entra com os testes e o lint do CI passando. Commit direto na `main` só para documentação, quando eu pedir.
+- Uma branch por RF, com o mesmo nome da spec: `feat/RF-XX-nome-curto` (ex.: `feat/RF-01-login`). A spec e a implementação daquele RF ficam nessa branch e saem num único PR.
+- Outros prefixos: `chore/` para infraestrutura e configuração (ex.: `chore/setup-projeto`), `fix/` para correção fora de um RF em andamento, `docs/` para documentação que não pertence a um RF.
+- Crie a branch a partir da `main` atualizada (`git pull` antes). Uma branch por vez por RF; não misture RFs na mesma branch.
+- Fluxo da branch de um RF:
+  1. commit da spec com status "Rascunho" e atualização do `docs/acompanhamento.md`;
+  2. depois da minha aprovação, commit mudando o status para "Aprovada";
+  3. commits de TDD (teste e código), com o status "Em desenvolvimento";
+  4. ao cumprir os critérios de pronto: status "Concluída", acompanhamento atualizado, testes e lint passando, e PR para a `main`.
+- Mensagens de commit começam pelo ID do RF: `RF-01: adiciona teste de login com senha inválida`.
+- Se a `main` avançar, traga as mudanças com `git merge main` na branch (sem rebase de branch já enviada, para não precisar de `--force`).
+- Título do PR: `RF-XX: nome do requisito`. A descrição lista os critérios de pronto marcados e o resultado dos testes, do lint e da cobertura.
+- Todo merge na `main` é por squash: um commit por PR, com o título do PR como mensagem. Não use merge commit nem rebase merge.
+- O PR não precisa da minha aprovação: abra-o já com auto-merge (`gh pr merge --auto --squash`). O GitHub faz o merge sozinho quando o CI passa. Se o CI falhar, corrija na branch até passar; não desative nem contorne a verificação.
+- Depois do merge, não apague a branch (local nem remota).
+
 ## Planejamento e escopo
 - Pense antes de codificar: não assuma regra nem esconda dúvida; pergunte em card, com os tradeoffs.
 - Antes de codificar, defina o objetivo e os critérios de sucesso; itere até cumpri-los, respeitando o limite de 3 tentativas na mesma falha.
@@ -48,6 +65,7 @@ Todos os artefatos de documentação ficam em `docs/`, na raiz do projeto:
 - `docs/arquitetura/`: visão geral do sistema (`arquitetura_geral.svg`) e fluxos de dados entre dispositivo, backend e frontend (`diagrama_fluxos.svg`).
 - `docs/casos-de-uso/`: diagrama de casos de uso com atores e funcionalidades (`caso_de_uso.svg`).
 - `docs/banco-de-dados/`: modelo ER do PostgreSQL/PostGIS. O `modelo_er.drawio` é a fonte editável e o `modelo_er.svg` é a exportação; quem alterar um atualiza o outro.
+- `docs/acompanhamento.md`: lista de acompanhamento com o status de cada RF, as pendências gerais e o que já foi concluído.
 - `docs/requisitos/`: documento de requisitos da aplicação.
 - `docs/especificacoes/`: uma especificação de desenvolvimento por requisito, no formato `RF-XX-nome-curto.md` (ex.: `RF-01-login.md`), com o que precisa ser feito, os critérios de pronto e os testes a implementar.
 
@@ -55,3 +73,11 @@ Como usar:
 - Esses documentos são as fontes de regra de negócio. Lacuna ou conflito entre eles, ou entre eles e o código, vira pergunta (ver "Regras de negócio e fontes").
 - Antes de implementar um requisito, leia a especificação dele em `docs/especificacoes/`. Se ela não existir, pergunte antes de codificar.
 - Os testes e critérios de pronto da especificação definem quando a tarefa está concluída.
+
+Especificações:
+- Toda especificação segue o modelo `docs/especificacoes/_modelo.md`: copie-o para `RF-XX-nome-curto.md` e preencha todas as seções, sem remover nem reordenar nenhuma. Seção que não se aplica fica com "Não se aplica." e o motivo.
+- Cada regra, valor, mensagem e fluxo da spec cita a fonte (RF, RN, RNF ou decisão registrada em `docs/requisitos/requisitos.md`). O que não tiver fonte vai para "Pendências" e vira pergunta em card.
+- Status da spec: Rascunho → Aprovada (por mim, sem pendências) → Em desenvolvimento → Concluída (todos os critérios de pronto marcados). Só implemente spec com status "Aprovada" ou "Em desenvolvimento".
+- A tabela de testes da spec é a ordem do TDD: escreva cada teste antes do código. Cada critério de pronto tem ao menos um teste.
+- Se a implementação exigir mudar o comportamento descrito, atualize a spec primeiro, com a minha aprovação.
+- Sempre que o status de uma spec mudar, ou uma pendência for resolvida ou concluída, atualize `docs/acompanhamento.md` na mesma alteração: status do RF, link da spec, branch e PR, tabela de resumo, pendências, data da última atualização e, ao concluir, a linha em "Concluído" com o commit.

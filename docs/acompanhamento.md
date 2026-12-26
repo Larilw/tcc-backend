@@ -1,0 +1,72 @@
+# Acompanhamento do projeto
+
+Lista única do que foi feito, do que está em andamento e do que aguarda aprovação. Atualize este arquivo sempre que o status de um item mudar.
+
+Última atualização: 26/12/2026
+
+## Legenda de status
+
+| Status | Significado | Próximo passo |
+|---|---|---|
+| ⬜ Sem spec | Requisito ainda sem especificação | Escrever a spec |
+| 📝 Rascunho | Spec escrita, **aguardando aprovação** | Revisar e aprovar a spec |
+| ✅ Aprovada | Spec aprovada, pronta para implementar | Iniciar o desenvolvimento |
+| 🚧 Em desenvolvimento | Implementação em andamento | Concluir os critérios de pronto |
+| ✔️ Concluída | Todos os critérios de pronto marcados | — |
+| ⛔ Bloqueada | Parada por pendência (descrita em Observações) | Resolver a pendência |
+
+## Resumo
+
+| Status | Quantidade |
+|---|---|
+| ⬜ Sem spec | 18 |
+| 📝 Rascunho | 0 |
+| ✅ Aprovada | 0 |
+| 🚧 Em desenvolvimento | 0 |
+| ✔️ Concluída | 0 |
+| ⛔ Bloqueada | 0 |
+
+## Requisitos funcionais
+
+Requisitos de `docs/requisitos/requisitos.md`; specs em `docs/especificacoes/`.
+
+| ID | Requisito | Status | Spec | Branch | PR | Observações |
+|---|---|---|---|---|---|---|
+| RF-01 | Login | ⬜ Sem spec | — | — | — | |
+| RF-02 | Renovar sessão | ⬜ Sem spec | — | — | — | |
+| RF-03 | Logout | ⬜ Sem spec | — | — | — | |
+| RF-04 | Criar o primeiro Admin | ⬜ Sem spec | — | — | — | |
+| RF-05 | Manter usuários | ⬜ Sem spec | — | — | — | |
+| RF-06 | Vincular gestor a UVRs | ⬜ Sem spec | — | — | — | |
+| RF-07 | Manter UVRs | ⬜ Sem spec | — | — | — | |
+| RF-08 | Consultar estados e cidades | ⬜ Sem spec | — | — | — | |
+| RF-09 | Cadastrar dispositivo | ⬜ Sem spec | — | — | — | |
+| RF-10 | Regenerar token do dispositivo | ⬜ Sem spec | — | — | — | |
+| RF-11 | Manter dispositivos | ⬜ Sem spec | — | — | — | |
+| RF-12 | Monitorar dispositivos | ⬜ Sem spec | — | — | — | |
+| RF-13 | Receber lote | ⬜ Sem spec | — | — | — | |
+| RF-14 | Relatório de totais | ⬜ Sem spec | — | — | — | |
+| RF-15 | Lista de coletas | ⬜ Sem spec | — | — | — | |
+| RF-16 | Exportar coletas em CSV | ⬜ Sem spec | — | — | — | |
+| RF-17 | Mapa de calor | ⬜ Sem spec | — | — | — | |
+| RF-18 | Rotas | ⬜ Sem spec | — | — | — | |
+
+## Pendências gerais
+
+Decisões e ações fora dos RFs que bloqueiam ou afetam o desenvolvimento.
+
+- [ ] Montar a estrutura base do projeto (FastAPI, Alembic, Docker, pytest, Ruff) na branch `chore/setup-projeto`, antes do primeiro RF (RNF-01 a RNF-05, RNF-14 a RNF-16).
+- [ ] Criar o CI (GitHub Actions) com testes, lint e cobertura, na mesma branch `chore/setup-projeto`.
+- [ ] No GitHub: ativar "Allow auto-merge", deixar só "Allow squash merging" marcado (desmarcar merge commits e rebase merging) e proteger a `main`, exigindo o CI aprovado para o merge. Sem a verificação obrigatória, o auto-merge não espera os testes.
+- [ ] Instalar e autenticar o GitHub CLI (`gh`), usado para abrir o PR com auto-merge; hoje o comando `gh` não está disponível.
+- [ ] Aprovar as dependências propostas: pydantic-settings, pyjwt e argon2-cffi (`requisitos.md`, seção 9).
+- [ ] Instalar o Python 3.12 na máquina de desenvolvimento (RNF-01); hoje não há interpretador instalado.
+- [ ] Instalar o Docker, necessário para os testes de integração e o `docker-compose` (RNF-05, RNF-14); hoje o comando `docker` não está disponível.
+
+## Concluído
+
+| Data | Item | Commit |
+|---|---|---|
+| 26/12/2026 | Estrutura `docs/`, diagramas e CLAUDE.md | `ad45b15` |
+| 26/12/2026 | Documento de requisitos e modelo ER atualizado | `a37780e` |
+| 26/12/2026 | Modelo de especificação, acompanhamento e padrão de branches | (pendente de commit) |
