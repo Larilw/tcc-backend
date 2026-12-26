@@ -61,8 +61,8 @@ Decisões e ações fora dos RFs que bloqueiam ou afetam o desenvolvimento.
 - [ ] No GitHub: proteger a `main` com a verificação "Lint e testes" obrigatória, exigindo o CI aprovado para o merge. Sem a verificação obrigatória, o auto-merge não espera os testes.
 - [x] Instalar e autenticar o GitHub CLI (`gh`), usado para abrir o PR com auto-merge (gh 2.108.0, conta Larilw, protocolo SSH).
 - [ ] Aprovar as dependências propostas: pydantic-settings, pyjwt e argon2-cffi (`requisitos.md`, seção 9).
-- [ ] Instalar o Python 3.12 na máquina de desenvolvimento (RNF-01); hoje não há interpretador instalado.
-- [ ] Instalar o Docker, necessário para os testes de integração e o `docker-compose` (RNF-05, RNF-14); hoje o comando `docker` não está disponível.
+- [x] Instalar o Python na máquina de desenvolvimento (RNF-01): Python 3.15.3; projeto migrado de 3.12 para 3.15 em 26/12/2026.
+- [x] Instalar e iniciar o Docker (RNF-05, RNF-14): Docker 29.10.2 e Compose v5.8.1; PostGIS 16-3.4 testado em container com conexão assíncrona do Python 3.15 em 26/12/2026.
 
 ## Concluído
 
@@ -71,3 +71,4 @@ Decisões e ações fora dos RFs que bloqueiam ou afetam o desenvolvimento.
 | 26/12/2026 | Estrutura `docs/`, diagramas e CLAUDE.md | `ad45b15` |
 | 26/12/2026 | Documento de requisitos e modelo ER atualizado | `a37780e` |
 | 26/12/2026 | Modelo de especificação, acompanhamento e padrão de branches | `7479201` |
+| 26/12/2026 | Workflow de CI pré-configurado (PR #1) | `c438ca4` |

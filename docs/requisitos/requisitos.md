@@ -106,7 +106,7 @@ Todas as consultas aceitam filtro de período e de UVR e respeitam o escopo do p
 ## 5. Requisitos não funcionais
 
 ### Tecnologia
-- **RNF-01** Python 3.12, dependências gerenciadas com pip e `requirements.txt` (versões fixadas).
+- **RNF-01** Python 3.15, dependências gerenciadas com pip e `requirements.txt` (versões fixadas).
 - **RNF-02** API REST com FastAPI, rotas sob o prefixo `/api/v1` e documentação OpenAPI gerada automaticamente.
 - **RNF-03** PostgreSQL com a extensão PostGIS; coordenadas em `GEOMETRY(Point, 4326)`.
 - **RNF-04** Acesso a dados assíncrono com SQLAlchemy 2 + asyncpg, tipos geográficos com GeoAlchemy2 e migrações versionadas com Alembic.
@@ -195,7 +195,7 @@ Novas dependências que a implementação vai precisar, cada uma ligada a uma de
 | Uso | Pacote |
 |---|---|
 | API | fastapi, uvicorn |
-| Banco | sqlalchemy, asyncpg, geoalchemy2, alembic |
+| Banco | sqlalchemy[asyncio] (inclui greenlet), asyncpg, geoalchemy2, alembic |
 | Configuração | pydantic-settings |
 | JWT | pyjwt |
 | Hash de senha | argon2-cffi |
