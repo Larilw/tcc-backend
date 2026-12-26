@@ -69,6 +69,18 @@ Decisões e ações fora dos RFs que bloqueiam ou afetam o desenvolvimento.
 - [x] Instalar o Python na máquina de desenvolvimento (RNF-01): Python 3.15.3; projeto migrado de 3.12 para 3.15 em 26/12/2026.
 - [x] Instalar e iniciar o Docker (RNF-05, RNF-14): Docker 29.10.2 e Compose v5.8.1; PostGIS 16-3.4 testado em container com conexão assíncrona do Python 3.15 em 26/12/2026.
 
+## Decisões a validar
+
+Decisões tomadas durante a implementação, sem consulta. ⬜ = aguardando validação.
+
+| RF | Decisão | Motivo | Alternativa descartada | Onde | Validada |
+|---|---|---|---|---|---|
+| RF-01 | O 401 das rotas protegidas leva o cabeçalho `WWW-Authenticate: Bearer`; o corpo é o da spec | O padrão HTTP pede o cabeçalho no 401 | Responder só o corpo | `app/auth/dependencies.py` | ⬜ |
+| RF-01 | Logins simultâneos do mesmo e-mail são atendidos um por vez (trava no Postgres) | Sem isso, tentativas em paralelo passam do limite de 5 falhas (RN-17) | Aceitar a folga sob concorrência | `app/auth/service.py` | ⬜ |
+| RF-01 | E-mail sem conta também passa pela conferência de um hash | O tempo de resposta não revela quais contas existem (RN-17) | Responder 401 direto, mais rápido | `app/auth/service.py` | ⬜ |
+| RF-01 | Limites exatos: 5 falhas em menos de 15 min bloqueiam; aos 15 min da última, libera | A spec não diz o que vale no instante exato | Incluir o instante exato na janela, o que permitiria novo bloqueio com 1 falha logo após a liberação | `app/auth/lockout.py` | ⬜ |
+| RF-01 | `JWT_SECRET` vazia impede a API de subir; não há tamanho mínimo | A spec só diz que é obrigatória | Exigir 32 caracteres ou mais | `app/config.py` | ⬜ |
+
 ## Concluído
 
 | Data | Item | Commit |
