@@ -39,20 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # PROVISÓRIO: enquanto o projeto não tiver requirements-dev.txt (branch chore/setup-projeto),
-      # o job passa sem rodar nada. Remover este passo e os "if" abaixo quando a estrutura base existir.
-      - name: Verificar se a estrutura do projeto existe
-        id: estrutura
-        run: |
-          if [ -f requirements-dev.txt ]; then
-            echo "pronta=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "pronta=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::requirements-dev.txt não encontrado; lint e testes ignorados até a estrutura base existir."
-          fi
-
       - uses: actions/setup-python@v5
-        if: steps.estrutura.outputs.pronta == 'true'
         with:
           python-version: "3.15"
           cache: pip
@@ -61,17 +48,13 @@ jobs:
             requirements-dev.txt
 
       - name: Instalar dependências
-        if: steps.estrutura.outputs.pronta == 'true'
         run: pip install -r requirements-dev.txt
 
       - name: Lint (Ruff)
-        if: steps.estrutura.outputs.pronta == 'true'
         run: ruff check .
 
       - name: Formatação (Ruff)
-        if: steps.estrutura.outputs.pronta == 'true'
         run: ruff format --check .
 
       - name: Testes e cobertura (pytest)
-        if: steps.estrutura.outputs.pronta == 'true'
         run: pytest --cov --cov-report=term-missing --cov-fail-under=80

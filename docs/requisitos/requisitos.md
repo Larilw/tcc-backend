@@ -190,7 +190,7 @@ Aplicadas em `docs/banco-de-dados/modelo_er.drawio` e `modelo_er.svg`:
 
 ## 9. Dependências previstas
 
-Novas dependências que a implementação vai precisar, cada uma ligada a uma decisão acima. pydantic-settings, pyjwt e argon2-cffi são propostas: confirmar com a responsável antes de instalar.
+Dependências do projeto, cada uma ligada a uma decisão acima, aprovadas em 26/12/2026. As versões fixadas estão em `requirements.txt` (aplicação) e `requirements-dev.txt` (testes e lint).
 
 | Uso | Pacote |
 |---|---|
