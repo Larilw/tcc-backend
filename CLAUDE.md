@@ -6,7 +6,8 @@
 - Termos técnicos e nomes de código podem ficar em inglês.
 
 ## Perguntas e subagentes
-- Todas as perguntas em card: até 4 perguntas por card, a fonte entre parênteses e até 4 opções com o impacto de cada uma. Use 4 quando houver 4 alternativas reais; quando as fontes derem menos, mostre só as que existem, sem criar opções para completar. A recomendada vem primeiro, marcada como "(Recomendado)". Uma 5ª opção traz um campo de texto livre para respostas fora da lista.
+- Todas as perguntas em card. Quando houver várias perguntas, mande todas de uma vez, sem dividir em rodadas; se passarem do limite da ferramenta (4 por card), use cards seguidos. Só deixe para depois a pergunta que depende da resposta de outra.
+- Cada pergunta traz a fonte entre parênteses e até 4 opções com o impacto de cada uma. Use 4 quando houver 4 alternativas reais; quando as fontes derem menos, mostre só as que existem, sem criar opções para completar. A recomendada vem primeiro, marcada como "(Recomendado)". Uma 5ª opção traz um campo de texto livre para respostas fora da lista.
 - Subagentes: no máximo 1 por tarefa (2 só em exceção). Nunca em paralelo nem para ler ou pesquisar.
 
 ## Regras de negócio e fontes
@@ -21,7 +22,7 @@
 - Antes de abrir um PR: testes e lint locais passando (se falharem, corrija antes).
 
 ### Branches
-- `main` é sempre estável: código só entra por PR, e o PR só entra com os testes e o lint do CI passando. Commit direto na `main` só para documentação, quando eu pedir.
+- `main` é sempre estável e protegida por ruleset no GitHub: tudo entra por PR, inclusive documentação, e o PR só entra com a verificação "Lint e testes" do CI passando. Push direto na `main` é recusado.
 - Uma branch por RF, com o mesmo nome da spec: `feat/RF-XX-nome-curto` (ex.: `feat/RF-01-login`). A spec e a implementação daquele RF ficam nessa branch e saem num único PR.
 - Outros prefixos: `chore/` para infraestrutura e configuração (ex.: `chore/setup-projeto`), `fix/` para correção fora de um RF em andamento, `docs/` para documentação que não pertence a um RF.
 - Crie a branch a partir da `main` atualizada (`git pull` antes). Uma branch por vez por RF; não misture RFs na mesma branch.
