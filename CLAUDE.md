@@ -23,14 +23,14 @@
 
 ### Branches
 - `main` é sempre estável e protegida por ruleset no GitHub: tudo entra por PR, inclusive documentação, e o PR só entra com a verificação "Lint e testes" do CI passando. Push direto na `main` é recusado.
-- Uma branch por RF, com o mesmo nome da spec: `feat/RF-XX-nome-curto` (ex.: `feat/RF-01-login`). A spec e a implementação daquele RF ficam nessa branch e saem num único PR.
+- As specs são escritas numa branch `docs/` (ex.: `docs/especificacoes`), com status "Rascunho" e o `docs/acompanhamento.md` atualizado, e entram na `main` num PR próprio, antes da implementação.
+- A implementação usa uma branch por RF, com o mesmo nome da spec: `feat/RF-XX-nome-curto` (ex.: `feat/RF-01-login`), e sai num único PR.
 - Outros prefixos: `chore/` para infraestrutura e configuração (ex.: `chore/setup-projeto`), `fix/` para correção fora de um RF em andamento, `docs/` para documentação que não pertence a um RF.
 - Crie a branch a partir da `main` atualizada (`git pull` antes). Uma branch por vez por RF; não misture RFs na mesma branch.
 - Fluxo da branch de um RF:
-  1. commit da spec com status "Rascunho" e atualização do `docs/acompanhamento.md`;
-  2. depois da minha aprovação, commit mudando o status para "Aprovada";
-  3. commits de TDD (teste e código), com o status "Em desenvolvimento";
-  4. ao cumprir os critérios de pronto: status "Concluída", acompanhamento atualizado, testes e lint passando, e PR para a `main`.
+  1. depois da minha aprovação, commit mudando o status da spec para "Aprovada" e atualizando o acompanhamento;
+  2. commits de TDD (teste e código), com o status "Em desenvolvimento";
+  3. ao cumprir os critérios de pronto: status "Concluída", acompanhamento atualizado, testes e lint passando, e PR para a `main`.
 - Mensagens de commit começam pelo ID do RF: `RF-01: adiciona teste de login com senha inválida`.
 - Se a `main` avançar, traga as mudanças com `git merge main` na branch (sem rebase de branch já enviada, para não precisar de `--force`).
 - Título do PR: `RF-XX: nome do requisito`. A descrição lista os critérios de pronto marcados e o resultado dos testes, do lint e da cobertura.
