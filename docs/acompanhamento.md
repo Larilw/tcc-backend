@@ -56,9 +56,10 @@ Requisitos de `docs/requisitos/requisitos.md`; specs em `docs/especificacoes/`.
 Decisões e ações fora dos RFs que bloqueiam ou afetam o desenvolvimento.
 
 - [ ] Montar a estrutura base do projeto (FastAPI, Alembic, Docker, pytest, Ruff) na branch `chore/setup-projeto`, antes do primeiro RF (RNF-01 a RNF-05, RNF-14 a RNF-16).
-- [ ] Criar o CI (GitHub Actions) com testes, lint e cobertura, na mesma branch `chore/setup-projeto`.
-- [ ] No GitHub: ativar "Allow auto-merge", deixar só "Allow squash merging" marcado (desmarcar merge commits e rebase merging) e proteger a `main`, exigindo o CI aprovado para o merge. Sem a verificação obrigatória, o auto-merge não espera os testes.
-- [ ] Instalar e autenticar o GitHub CLI (`gh`), usado para abrir o PR com auto-merge; hoje o comando `gh` não está disponível.
+- [ ] Ativar o CI: o workflow `.github/workflows/ci.yml` (job "Lint e testes") já está pré-configurado, mas só roda de fato quando existirem `requirements.txt` e `requirements-dev.txt`. Ao criar a estrutura base, remover o passo marcado como PROVISÓRIO no workflow.
+- [x] No GitHub: ativar "Allow auto-merge" e deixar só "Allow squash merging" (merge commit e rebase merging desligados; título do squash = título do PR). Aplicado em 26/12/2026.
+- [ ] No GitHub: proteger a `main` com a verificação "Lint e testes" obrigatória, exigindo o CI aprovado para o merge. Sem a verificação obrigatória, o auto-merge não espera os testes.
+- [x] Instalar e autenticar o GitHub CLI (`gh`), usado para abrir o PR com auto-merge (gh 2.108.0, conta Larilw, protocolo SSH).
 - [ ] Aprovar as dependências propostas: pydantic-settings, pyjwt e argon2-cffi (`requisitos.md`, seção 9).
 - [ ] Instalar o Python 3.12 na máquina de desenvolvimento (RNF-01); hoje não há interpretador instalado.
 - [ ] Instalar o Docker, necessário para os testes de integração e o `docker-compose` (RNF-05, RNF-14); hoje o comando `docker` não está disponível.
