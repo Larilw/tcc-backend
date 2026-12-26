@@ -34,7 +34,7 @@ Ordem de implementação sugerida pelas dependências das specs: RF-01, RF-02, R
 
 | ID | Requisito | Status | Spec | Branch | PR | Observações |
 |---|---|---|---|---|---|---|
-| RF-01 | Login | 📝 Rascunho | [RF-01-login.md](especificacoes/RF-01-login.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
+| RF-01 | Login | 📝 Rascunho | [RF-01-login.md](especificacoes/RF-01-login.md) | `docs/decisoes-RF-01` | — | Sem pendências (D-39 a D-42) |
 | RF-02 | Renovar sessão | 📝 Rascunho | [RF-02-renovar-sessao.md](especificacoes/RF-02-renovar-sessao.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
 | RF-03 | Logout | 📝 Rascunho | [RF-03-logout.md](especificacoes/RF-03-logout.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
 | RF-04 | Criar o primeiro Admin | 📝 Rascunho | [RF-04-criar-admin.md](especificacoes/RF-04-criar-admin.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
@@ -57,7 +57,7 @@ Ordem de implementação sugerida pelas dependências das specs: RF-01, RF-02, R
 
 Decisões e ações fora dos RFs que bloqueiam ou afetam o desenvolvimento.
 
-- [ ] Revisar as 18 specs e responder às pendências da seção 10 de cada uma, para aprová-las.
+- [ ] Revisar as 18 specs e responder às pendências da seção 10 de cada uma, para aprová-las. RF-01 revisada em 26/12/2026 (D-39 a D-42); faltam 17.
 - [x] Decidir as lacunas de contrato e comportamento das specs: registradas em `requisitos.md` (RN-17 a RN-22 e decisões D-01 a D-38), com o modelo ER atualizado e o `email-validator` aprovado. Concluída em 26/12/2026.
 
 - [x] Completar a estrutura base do projeto (branch `chore/setup-projeto`): configuração por variáveis de ambiente com `.env.example`, CORS configurável, prefixo `/api/v1`, sessão assíncrona com o PostGIS, Alembic com a migração 0001 (extensão PostGIS), banco PostGIS separado para testes (`tcc_test`, via `TEST_DATABASE_URL`), Dockerfile e `docker-compose` (RNF-02 a RNF-05, RNF-09). Concluída em 26/12/2026.
@@ -81,3 +81,4 @@ Decisões e ações fora dos RFs que bloqueiam ou afetam o desenvolvimento.
 | 26/12/2026 | Regras de perguntas e proteção da main (PR #3) | `24d7eb2` |
 | 26/12/2026 | CI ativado com dependências, Ruff e pytest (PR #4) | `6c281fd` |
 | 26/12/2026 | Estrutura base do projeto (PR #5) | `0593201` |
+| 26/12/2026 | Specs dos 18 RFs em rascunho (PR #6) | `97e6b6e` |
