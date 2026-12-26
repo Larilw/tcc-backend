@@ -21,8 +21,8 @@ Lista única do que foi feito, do que está em andamento e do que aguarda aprova
 |---|---|
 | ⬜ Sem spec | 0 |
 | 📝 Rascunho | 17 |
-| ✅ Aprovada | 1 |
-| 🚧 Em desenvolvimento | 0 |
+| ✅ Aprovada | 0 |
+| 🚧 Em desenvolvimento | 1 |
 | ✔️ Concluída | 0 |
 | ⛔ Bloqueada | 0 |
 
@@ -34,7 +34,7 @@ Ordem de implementação sugerida pelas dependências das specs: RF-01, RF-02, R
 
 | ID | Requisito | Status | Spec | Branch | PR | Observações |
 |---|---|---|---|---|---|---|
-| RF-01 | Login | ✅ Aprovada | [RF-01-login.md](especificacoes/RF-01-login.md) | `feat/RF-01-login` | — | Sem pendências (D-39 a D-42) |
+| RF-01 | Login | 🚧 Em desenvolvimento | [RF-01-login.md](especificacoes/RF-01-login.md) | `feat/RF-01-login` | — | Sem pendências (D-39 a D-42) |
 | RF-02 | Renovar sessão | 📝 Rascunho | [RF-02-renovar-sessao.md](especificacoes/RF-02-renovar-sessao.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
 | RF-03 | Logout | 📝 Rascunho | [RF-03-logout.md](especificacoes/RF-03-logout.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
 | RF-04 | Criar o primeiro Admin | 📝 Rascunho | [RF-04-criar-admin.md](especificacoes/RF-04-criar-admin.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |

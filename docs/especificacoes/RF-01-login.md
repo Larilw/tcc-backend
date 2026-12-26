@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | Aprovada |
+| Status | Em desenvolvimento |
 | Requisito | RF-01 |
 | Regras de negócio | RN-04, RN-05, RN-17 |
 | Requisitos não funcionais | RNF-02, RNF-04, RNF-06, RNF-07, RNF-09 |
