@@ -20,10 +20,10 @@ Lista única do que foi feito, do que está em andamento e do que aguarda aprova
 | Status | Quantidade |
 |---|---|
 | ⬜ Sem spec | 0 |
-| 📝 Rascunho | 18 |
+| 📝 Rascunho | 17 |
 | ✅ Aprovada | 0 |
 | 🚧 Em desenvolvimento | 0 |
-| ✔️ Concluída | 0 |
+| ✔️ Concluída | 1 |
 | ⛔ Bloqueada | 0 |
 
 ## Requisitos funcionais
@@ -34,7 +34,7 @@ Ordem de implementação sugerida pelas dependências das specs: RF-01, RF-02, R
 
 | ID | Requisito | Status | Spec | Branch | PR | Observações |
 |---|---|---|---|---|---|---|
-| RF-01 | Login | 📝 Rascunho | [RF-01-login.md](especificacoes/RF-01-login.md) | `docs/decisoes-RF-01` | — | Sem pendências (D-39 a D-42) |
+| RF-01 | Login | ✔️ Concluída | [RF-01-login.md](especificacoes/RF-01-login.md) | `feat/RF-01-login` | [#8](https://github.com/Larilw/tcc-backend/pull/8) | Sem pendências (D-39 a D-42) |
 | RF-02 | Renovar sessão | 📝 Rascunho | [RF-02-renovar-sessao.md](especificacoes/RF-02-renovar-sessao.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
 | RF-03 | Logout | 📝 Rascunho | [RF-03-logout.md](especificacoes/RF-03-logout.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
 | RF-04 | Criar o primeiro Admin | 📝 Rascunho | [RF-04-criar-admin.md](especificacoes/RF-04-criar-admin.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
@@ -69,6 +69,18 @@ Decisões e ações fora dos RFs que bloqueiam ou afetam o desenvolvimento.
 - [x] Instalar o Python na máquina de desenvolvimento (RNF-01): Python 3.15.3; projeto migrado de 3.12 para 3.15 em 26/12/2026.
 - [x] Instalar e iniciar o Docker (RNF-05, RNF-14): Docker 29.10.2 e Compose v5.8.1; PostGIS 16-3.4 testado em container com conexão assíncrona do Python 3.15 em 26/12/2026.
 
+## Decisões a validar
+
+Decisões tomadas durante a implementação, sem consulta. ⬜ = aguardando validação.
+
+| RF | Decisão | Motivo | Alternativa descartada | Onde | Validada |
+|---|---|---|---|---|---|
+| RF-01 | O 401 das rotas protegidas leva o cabeçalho `WWW-Authenticate: Bearer`; o corpo é o da spec | O padrão HTTP pede o cabeçalho no 401 | Responder só o corpo | `app/auth/dependencies.py` | ⬜ |
+| RF-01 | Logins simultâneos do mesmo e-mail são atendidos um por vez (trava no Postgres) | Sem isso, tentativas em paralelo passam do limite de 5 falhas (RN-17) | Aceitar a folga sob concorrência | `app/auth/service.py` | ⬜ |
+| RF-01 | E-mail sem conta também passa pela conferência de um hash | O tempo de resposta não revela quais contas existem (RN-17) | Responder 401 direto, mais rápido | `app/auth/service.py` | ⬜ |
+| RF-01 | Limites exatos: 5 falhas em menos de 15 min bloqueiam; aos 15 min da última, libera | A spec não diz o que vale no instante exato | Incluir o instante exato na janela, o que permitiria novo bloqueio com 1 falha logo após a liberação | `app/auth/lockout.py` | ⬜ |
+| RF-01 | `JWT_SECRET` vazia impede a API de subir; não há tamanho mínimo | A spec só diz que é obrigatória | Exigir 32 caracteres ou mais | `app/config.py` | ⬜ |
+
 ## Concluído
 
 | Data | Item | Commit |
@@ -82,3 +94,4 @@ Decisões e ações fora dos RFs que bloqueiam ou afetam o desenvolvimento.
 | 26/12/2026 | CI ativado com dependências, Ruff e pytest (PR #4) | `6c281fd` |
 | 26/12/2026 | Estrutura base do projeto (PR #5) | `0593201` |
 | 26/12/2026 | Specs dos 18 RFs em rascunho (PR #6) | `97e6b6e` |
+| 26/12/2026 | Decisões D-39 a D-42 da spec RF-01 (PR #7) | `731a12f` |

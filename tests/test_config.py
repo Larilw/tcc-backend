@@ -33,3 +33,20 @@ def test_cors_origins_default_to_none_allowed(monkeypatch):
     settings = Settings(_env_file=None, database_url=DB_URL)
 
     assert settings.cors_origins == []
+
+
+def test_jwt_secret_is_required(monkeypatch):
+    monkeypatch.delenv("JWT_SECRET")
+
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, database_url=DB_URL)
+
+
+def test_auth_limits_have_documented_defaults():
+    settings = Settings(_env_file=None, database_url=DB_URL)
+
+    assert settings.access_token_minutes == 15
+    assert settings.refresh_token_days == 7
+    assert settings.login_max_failures == 5
+    assert settings.login_window_minutes == 15
+    assert settings.login_lock_minutes == 15
