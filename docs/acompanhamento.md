@@ -55,12 +55,12 @@ Requisitos de `docs/requisitos/requisitos.md`; specs em `docs/especificacoes/`.
 
 Decisões e ações fora dos RFs que bloqueiam ou afetam o desenvolvimento.
 
-- [ ] Montar a estrutura base do projeto (FastAPI, Alembic, Docker, pytest, Ruff) na branch `chore/setup-projeto`, antes do primeiro RF (RNF-01 a RNF-05, RNF-14 a RNF-16).
-- [ ] Ativar o CI: o workflow `.github/workflows/ci.yml` (job "Lint e testes") já está pré-configurado, mas só roda de fato quando existirem `requirements.txt` e `requirements-dev.txt`. Ao criar a estrutura base, remover o passo marcado como PROVISÓRIO no workflow.
+- [ ] Completar a estrutura base do projeto na branch `chore/setup-projeto`, antes do primeiro RF que usa banco: configuração por variáveis de ambiente, conexão assíncrona, Alembic, Dockerfile e `docker-compose` (RNF-02 a RNF-05, RNF-09). Já existem: app FastAPI mínimo, pytest, cobertura e Ruff (branch `chore/ativa-ci`).
+- [x] Ativar o CI: `.github/workflows/ci.yml` roda Ruff (lint e formatação) e pytest com cobertura ≥ 80% em todo PR e push na `main`; passo provisório removido em 26/12/2026.
 - [x] No GitHub: ativar "Allow auto-merge" e deixar só "Allow squash merging" (merge commit e rebase merging desligados; título do squash = título do PR). Aplicado em 26/12/2026.
 - [x] No GitHub: proteger a `main` (ruleset "Proteção da main": PR obrigatório sem aprovação, só squash, verificação "Lint e testes" obrigatória com branch atualizada, sem force push nem exclusão, sem bypass). Criado em 26/12/2026.
 - [x] Instalar e autenticar o GitHub CLI (`gh`), usado para abrir o PR com auto-merge (gh 2.108.0, conta Larilw, protocolo SSH).
-- [ ] Aprovar as dependências propostas: pydantic-settings, pyjwt e argon2-cffi (`requisitos.md`, seção 9).
+- [x] Aprovar as dependências propostas: pydantic-settings, pyjwt e argon2-cffi (`requisitos.md`, seção 9). Aprovadas em 26/12/2026.
 - [x] Instalar o Python na máquina de desenvolvimento (RNF-01): Python 3.15.3; projeto migrado de 3.12 para 3.15 em 26/12/2026.
 - [x] Instalar e iniciar o Docker (RNF-05, RNF-14): Docker 29.10.2 e Compose v5.8.1; PostGIS 16-3.4 testado em container com conexão assíncrona do Python 3.15 em 26/12/2026.
 
@@ -73,3 +73,4 @@ Decisões e ações fora dos RFs que bloqueiam ou afetam o desenvolvimento.
 | 26/12/2026 | Modelo de especificação, acompanhamento e padrão de branches | `7479201` |
 | 26/12/2026 | Workflow de CI pré-configurado (PR #1) | `c438ca4` |
 | 26/12/2026 | Projeto migrado para Python 3.15 (PR #2) | `dfcc70c` |
+| 26/12/2026 | Regras de perguntas e proteção da main (PR #3) | `24d7eb2` |
