@@ -69,4 +69,4 @@ Decisões e ações fora dos RFs que bloqueiam ou afetam o desenvolvimento.
 |---|---|---|
 | 26/12/2026 | Estrutura `docs/`, diagramas e CLAUDE.md | `ad45b15` |
 | 26/12/2026 | Documento de requisitos e modelo ER atualizado | `a37780e` |
-| 26/12/2026 | Modelo de especificação, acompanhamento e padrão de branches | (pendente de commit) |
+| 26/12/2026 | Modelo de especificação, acompanhamento e padrão de branches | `7479201` |
