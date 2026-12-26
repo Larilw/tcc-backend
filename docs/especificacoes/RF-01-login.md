@@ -60,8 +60,8 @@ Permitir que Admin e Gestor entrem na plataforma com e-mail e senha e recebam um
 | Código HTTP | Quando | Corpo |
 |---|---|---|
 | 401 | E-mail inexistente, senha errada ou usuário inativo (D-08, RN-04) | `{"detail": "E-mail ou senha inválidos"}` |
-| 422 | Corpo fora do formato (campo ausente, e-mail inválido) | validação padrão do FastAPI |
-| 429 | E-mail bloqueado por tentativas (RN-17) | `{"detail": "Muitas tentativas, tente mais tarde"}` |
+| 422 | Corpo fora do formato (campo ausente, e-mail inválido) | validação padrão do FastAPI (D-40) |
+| 429 | E-mail bloqueado por tentativas (RN-17) | `{"detail": "Muitas tentativas, tente mais tarde"}` (D-39) |
 
 ### `GET /api/v1/auth/me`
 
@@ -77,7 +77,7 @@ Permitir que Admin e Gestor entrem na plataforma com e-mail e senha e recebam um
 
 | Código HTTP | Quando | Corpo |
 |---|---|---|
-| 401 | Token ausente, inválido, expirado, de usuário inexistente ou inativo (D-12) | `{"detail": "Não autenticado"}` |
+| 401 | Token ausente, inválido, expirado, de usuário inexistente ou inativo (D-12) | `{"detail": "Não autenticado"}` (D-39) |
 
 ## 5. Regras e comportamento
 
@@ -92,14 +92,14 @@ Permitir que Admin e Gestor entrem na plataforma com e-mail e senha e recebam um
 **Usuário atual e dependência de autenticação**
 7. Lê o cabeçalho `Authorization: Bearer <jwt>`; valida assinatura e `exp`.
 8. Lê o usuário pelo `sub` no banco a cada requisição. Inexistente ou inativo: 401 (D-12).
-9. A dependência de Admin responde 403 `{"detail": "Acesso negado"}` quando o papel não é `admin` (D-05).
+9. A dependência de Admin responde 403 `{"detail": "Acesso negado"}` quando o papel não é `admin` (D-05, D-39).
 
 ## 6. Dados
 
 - **Tabelas lidas:** `app_user`, `login_attempt`.
 - **Tabelas gravadas:** `refresh_token`, `login_attempt`.
 - **Migração necessária:** sim. Cria `app_user` (com o tipo enumerado `role`), `refresh_token` e `login_attempt`, como no modelo ER.
-- **Índices:** `app_user.email` único; `refresh_token.token_hash` único; índice em `login_attempt (email, attempted_at)`.
+- **Índices:** `app_user.email` único; `refresh_token.token_hash` único; índice em `refresh_token.app_user_id` (D-41); índice em `login_attempt (email, attempted_at)`.
 
 ## 7. Critérios de pronto
 
@@ -142,9 +142,9 @@ Permitir que Admin e Gestor entrem na plataforma com e-mail e senha e recebam um
 ## 9. Dependências técnicas
 
 - Já no projeto: `pyjwt`, `argon2-cffi`, `email-validator` (D-09), SQLAlchemy, Alembic.
-- Variáveis de ambiente novas (RNF-09): `JWT_SECRET` (obrigatória), `ACCESS_TOKEN_MINUTES` (padrão 15), `REFRESH_TOKEN_DAYS` (padrão 7), `LOGIN_MAX_FAILURES` (padrão 5), `LOGIN_WINDOW_MINUTES` (padrão 15), `LOGIN_LOCK_MINUTES` (padrão 15). Entram no `.env.example` e no CI.
+- Variáveis de ambiente novas (RNF-09): `JWT_SECRET` (obrigatória), `ACCESS_TOKEN_MINUTES` (padrão 15), `REFRESH_TOKEN_DAYS` (padrão 7), `LOGIN_MAX_FAILURES` (padrão 5), `LOGIN_WINDOW_MINUTES` (padrão 15), `LOGIN_LOCK_MINUTES` (padrão 15). Entram no `.env.example` e no CI. O `docker-compose` lê `JWT_SECRET` do `.env` (D-42).
 - O relógio deve ser injetável nos testes, para controlar expiração e bloqueio.
 
 ## 10. Pendências
 
-- Confirmar os nomes propostos nesta spec para caminhos, campos e mensagens ("Não autenticado", "Acesso negado", "Muitas tentativas, tente mais tarde"), que seguem D-01, D-02 e D-05 mas não têm fonte própria.
+Nenhuma (resolvidas em D-39 a D-42).

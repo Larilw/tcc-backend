@@ -236,6 +236,10 @@ Decisões tomadas na preparação das specs (26/12/2026). As specs citam cada um
 | D-36 | Valores no CSV | Números com vírgula decimal; datas no formato `AAAA-MM-DD HH:MM:SS`, sem fuso; tipo em inglês (`success`, `issue`), como no banco. |
 | D-37 | Token de dispositivo inativo | O Admin pode regenerá-lo; o dispositivo continua inativo. |
 | D-38 | Dispositivo sem contato | No monitoramento, os que nunca enviaram lote vêm primeiro. |
+| D-39 | Contrato do login | `POST /api/v1/auth/login` devolve `access_token`, `refresh_token` e `token_type`; `GET /api/v1/auth/me` devolve os dados do usuário. Mensagens: 401 "Não autenticado", 403 "Acesso negado", 429 "Muitas tentativas, tente mais tarde". |
+| D-40 | Erros 422 | Exceção à D-01 em todos os RFs: a validação do corpo e dos parâmetros usa a resposta padrão do FastAPI (lista de erros, em inglês). |
+| D-41 | Índice de `refresh_token` | O índice em `refresh_token.app_user_id` é criado na migração do RF-01. |
+| D-42 | `JWT_SECRET` no docker-compose | O compose lê a variável do `.env` e falha com erro claro se ela faltar; o `.env.example` traz só um texto de exemplo (RNF-09). |
 
 ## 8. Alterações no modelo ER
 
