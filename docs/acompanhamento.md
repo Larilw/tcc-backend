@@ -95,3 +95,4 @@ Decisões tomadas durante a implementação, sem consulta. ⬜ = aguardando vali
 | 26/12/2026 | Estrutura base do projeto (PR #5) | `0593201` |
 | 26/12/2026 | Specs dos 18 RFs em rascunho (PR #6) | `97e6b6e` |
 | 26/12/2026 | Decisões D-39 a D-42 da spec RF-01 (PR #7) | `731a12f` |
+| 26/12/2026 | RF-01 Login (PR #8) | `f6cc9d4` |
