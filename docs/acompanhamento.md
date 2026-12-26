@@ -19,8 +19,8 @@ Lista única do que foi feito, do que está em andamento e do que aguarda aprova
 
 | Status | Quantidade |
 |---|---|
-| ⬜ Sem spec | 18 |
-| 📝 Rascunho | 0 |
+| ⬜ Sem spec | 0 |
+| 📝 Rascunho | 18 |
 | ✅ Aprovada | 0 |
 | 🚧 Em desenvolvimento | 0 |
 | ✔️ Concluída | 0 |
@@ -28,32 +28,37 @@ Lista única do que foi feito, do que está em andamento e do que aguarda aprova
 
 ## Requisitos funcionais
 
-Requisitos de `docs/requisitos/requisitos.md`; specs em `docs/especificacoes/`.
+Requisitos de `docs/requisitos/requisitos.md`; specs em `docs/especificacoes/`. As specs são escritas na branch `docs/especificacoes`; a implementação de cada RF usa a sua branch `feat/RF-XX-nome-curto`.
+
+Ordem de implementação sugerida pelas dependências das specs: RF-01, RF-02, RF-03, RF-04, RF-05, RF-08, RF-07, RF-06, RF-09, RF-10, RF-11, RF-12, RF-13, RF-14, RF-15, RF-16, RF-17, RF-18.
 
 | ID | Requisito | Status | Spec | Branch | PR | Observações |
 |---|---|---|---|---|---|---|
-| RF-01 | Login | ⬜ Sem spec | — | — | — | |
-| RF-02 | Renovar sessão | ⬜ Sem spec | — | — | — | |
-| RF-03 | Logout | ⬜ Sem spec | — | — | — | |
-| RF-04 | Criar o primeiro Admin | ⬜ Sem spec | — | — | — | |
-| RF-05 | Manter usuários | ⬜ Sem spec | — | — | — | |
-| RF-06 | Vincular gestor a UVRs | ⬜ Sem spec | — | — | — | |
-| RF-07 | Manter UVRs | ⬜ Sem spec | — | — | — | |
-| RF-08 | Consultar estados e cidades | ⬜ Sem spec | — | — | — | |
-| RF-09 | Cadastrar dispositivo | ⬜ Sem spec | — | — | — | |
-| RF-10 | Regenerar token do dispositivo | ⬜ Sem spec | — | — | — | |
-| RF-11 | Manter dispositivos | ⬜ Sem spec | — | — | — | |
-| RF-12 | Monitorar dispositivos | ⬜ Sem spec | — | — | — | |
-| RF-13 | Receber lote | ⬜ Sem spec | — | — | — | |
-| RF-14 | Relatório de totais | ⬜ Sem spec | — | — | — | |
-| RF-15 | Lista de coletas | ⬜ Sem spec | — | — | — | |
-| RF-16 | Exportar coletas em CSV | ⬜ Sem spec | — | — | — | |
-| RF-17 | Mapa de calor | ⬜ Sem spec | — | — | — | |
-| RF-18 | Rotas | ⬜ Sem spec | — | — | — | |
+| RF-01 | Login | 📝 Rascunho | [RF-01-login.md](especificacoes/RF-01-login.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
+| RF-02 | Renovar sessão | 📝 Rascunho | [RF-02-renovar-sessao.md](especificacoes/RF-02-renovar-sessao.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
+| RF-03 | Logout | 📝 Rascunho | [RF-03-logout.md](especificacoes/RF-03-logout.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
+| RF-04 | Criar o primeiro Admin | 📝 Rascunho | [RF-04-criar-admin.md](especificacoes/RF-04-criar-admin.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
+| RF-05 | Manter usuários | 📝 Rascunho | [RF-05-usuarios.md](especificacoes/RF-05-usuarios.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
+| RF-06 | Vincular gestor a UVRs | 📝 Rascunho | [RF-06-vinculos-gestor.md](especificacoes/RF-06-vinculos-gestor.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
+| RF-07 | Manter UVRs | 📝 Rascunho | [RF-07-uvrs.md](especificacoes/RF-07-uvrs.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
+| RF-08 | Consultar estados e cidades | 📝 Rascunho | [RF-08-estados-cidades.md](especificacoes/RF-08-estados-cidades.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
+| RF-09 | Cadastrar dispositivo | 📝 Rascunho | [RF-09-cadastrar-dispositivo.md](especificacoes/RF-09-cadastrar-dispositivo.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
+| RF-10 | Regenerar token do dispositivo | 📝 Rascunho | [RF-10-regenerar-token.md](especificacoes/RF-10-regenerar-token.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
+| RF-11 | Manter dispositivos | 📝 Rascunho | [RF-11-dispositivos.md](especificacoes/RF-11-dispositivos.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
+| RF-12 | Monitorar dispositivos | 📝 Rascunho | [RF-12-monitorar-dispositivos.md](especificacoes/RF-12-monitorar-dispositivos.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
+| RF-13 | Receber lote | 📝 Rascunho | [RF-13-receber-lote.md](especificacoes/RF-13-receber-lote.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
+| RF-14 | Relatório de totais | 📝 Rascunho | [RF-14-relatorio-totais.md](especificacoes/RF-14-relatorio-totais.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
+| RF-15 | Lista de coletas | 📝 Rascunho | [RF-15-lista-coletas.md](especificacoes/RF-15-lista-coletas.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
+| RF-16 | Exportar coletas em CSV | 📝 Rascunho | [RF-16-exportar-csv.md](especificacoes/RF-16-exportar-csv.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
+| RF-17 | Mapa de calor | 📝 Rascunho | [RF-17-mapa-calor.md](especificacoes/RF-17-mapa-calor.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
+| RF-18 | Rotas | 📝 Rascunho | [RF-18-rotas.md](especificacoes/RF-18-rotas.md) | `docs/especificacoes` | — | Pendências na seção 10 da spec |
 
 ## Pendências gerais
 
 Decisões e ações fora dos RFs que bloqueiam ou afetam o desenvolvimento.
+
+- [ ] Revisar as 18 specs e responder às pendências da seção 10 de cada uma, para aprová-las.
+- [x] Decidir as lacunas de contrato e comportamento das specs: registradas em `requisitos.md` (RN-17 a RN-22 e decisões D-01 a D-38), com o modelo ER atualizado e o `email-validator` aprovado. Concluída em 26/12/2026.
 
 - [x] Completar a estrutura base do projeto (branch `chore/setup-projeto`): configuração por variáveis de ambiente com `.env.example`, CORS configurável, prefixo `/api/v1`, sessão assíncrona com o PostGIS, Alembic com a migração 0001 (extensão PostGIS), banco PostGIS separado para testes (`tcc_test`, via `TEST_DATABASE_URL`), Dockerfile e `docker-compose` (RNF-02 a RNF-05, RNF-09). Concluída em 26/12/2026.
 - [x] Ativar o CI: `.github/workflows/ci.yml` roda Ruff (lint e formatação) e pytest com cobertura ≥ 80% em todo PR e push na `main`; passo provisório removido em 26/12/2026.
@@ -75,3 +80,4 @@ Decisões e ações fora dos RFs que bloqueiam ou afetam o desenvolvimento.
 | 26/12/2026 | Projeto migrado para Python 3.15 (PR #2) | `dfcc70c` |
 | 26/12/2026 | Regras de perguntas e proteção da main (PR #3) | `24d7eb2` |
 | 26/12/2026 | CI ativado com dependências, Ruff e pytest (PR #4) | `6c281fd` |
+| 26/12/2026 | Estrutura base do projeto (PR #5) | `0593201` |

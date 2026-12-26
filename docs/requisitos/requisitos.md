@@ -2,7 +2,7 @@
 
 Requisitos da API do sistema de monitoramento de coleta seletiva: funcionais (RF), não funcionais (RNF) e regras de negócio (RN).
 
-Fontes: `docs/arquitetura/arquitetura_geral.svg`, `docs/arquitetura/diagrama_fluxos.svg`, `docs/casos-de-uso/caso_de_uso.svg`, `docs/banco-de-dados/modelo_er.drawio` e as decisões tomadas com a responsável pelo projeto em 26/12/2026 (registradas na seção 7).
+Fontes: `docs/arquitetura/arquitetura_geral.svg`, `docs/arquitetura/diagrama_fluxos.svg`, `docs/casos-de-uso/caso_de_uso.svg`, `docs/banco-de-dados/modelo_er.drawio` e as decisões tomadas com a responsável pelo projeto em 26/12/2026 (registradas na seção 7; as decisões de contrato e comportamento têm ID `D-XX` e são citadas nas specs).
 
 Cada requisito terá uma especificação própria em `docs/especificacoes/RF-XX-nome-curto.md`, com o detalhamento, os critérios de pronto e os testes.
 
@@ -50,23 +50,23 @@ Fora do escopo do backend:
 
 ### Autenticação e sessão
 
-**RF-01 Login.** O usuário informa e-mail e senha e recebe um access token (JWT) e um refresh token. Credenciais inválidas ou usuário inativo são recusados. Aplica RN-01, RN-04, RN-05.
+**RF-01 Login.** O usuário informa e-mail e senha e recebe um access token (JWT) e um refresh token. Credenciais inválidas ou usuário inativo são recusados, e falhas repetidas bloqueiam o login daquele e-mail por um tempo. O usuário autenticado também consulta os próprios dados (id, nome, e-mail, papel e UVRs vinculadas). Aplica RN-01, RN-04, RN-05, RN-17.
 
 **RF-02 Renovar sessão.** Com um refresh token válido, o usuário recebe um novo par de tokens; o refresh token usado é revogado (rotação). Refresh token expirado, revogado ou de usuário inativo é recusado. Aplica RN-05.
 
 **RF-03 Logout.** O usuário revoga o próprio refresh token.
 
-**RF-04 Criar o primeiro Admin.** Um comando de linha (ex.: `python -m app.cli create-admin`) pede nome, e-mail e senha e cria um usuário `admin`. Aplica RN-04.
+**RF-04 Criar o primeiro Admin.** Um comando de linha (ex.: `python -m app.cli create-admin`) pede nome, e-mail e senha e cria um usuário `admin`, só quando não existe nenhum Admin ativo. Aplica RN-04, RN-20.
 
 ### Usuários (Admin)
 
-**RF-05 Manter usuários.** O Admin cria, lista (paginado), consulta, edita, desativa e reativa usuários com papel `admin` ou `manager`. E-mail é único. Aplica RN-02, RN-03, RN-04.
+**RF-05 Manter usuários.** O Admin cria, lista (paginado), consulta, edita, desativa e reativa usuários com papel `admin` ou `manager`. E-mail é único. O papel é definido na criação e não muda. Aplica RN-02, RN-03, RN-04, RN-18, RN-20.
 
 **RF-06 Vincular gestor a UVRs.** O Admin vincula e desvincula UVRs de um gestor (relação N:N). Só usuários `manager` recebem vínculo; UVR inativa não recebe novo vínculo. Aplica RN-01, RN-06.
 
 ### UVRs (Admin)
 
-**RF-07 Manter UVRs.** O Admin cria, lista (paginado), consulta, edita, desativa e reativa UVRs, com nome, endereço (rua, número, complemento, bairro, CEP, cidade) e localização (latitude e longitude informadas no cadastro). Aplica RN-03, RN-06.
+**RF-07 Manter UVRs.** O Admin cria, lista (paginado), consulta, edita, desativa e reativa UVRs, com nome, endereço (rua, número, complemento, bairro, CEP, cidade) e localização (latitude e longitude informadas no cadastro). O nome é único. Aplica RN-03, RN-06, RN-19.
 
 **RF-08 Consultar estados e cidades.** Usuários autenticados listam as UFs e as cidades de uma UF, para preencher o endereço. Os dados vêm da carga do IBGE (RNF-10).
 
@@ -87,7 +87,7 @@ Fora do escopo do backend:
 - grava a coleta, ou a confirma como salva se o UUID já existir (RN-09);
 - recusa o item inválido, informando o motivo (RN-08).
 
-A resposta traz os IDs salvos e os IDs recusados com o motivo. Ao final, o backend atualiza `last_contact_at` e `last_batch_count` do dispositivo e recalcula `started_at`/`ended_at` dos turnos afetados (RN-11). Lote de dispositivo inativo ou com token inválido é recusado por inteiro. Aplica RN-07 a RN-12.
+A resposta traz os IDs salvos e os IDs recusados com o motivo. Ao final, o backend atualiza `last_contact_at` e `last_batch_count` do dispositivo e recalcula `started_at`/`ended_at` dos turnos afetados (RN-11). Lote de dispositivo inativo ou com token inválido é recusado por inteiro. Aplica RN-07 a RN-12, RN-21, RN-22.
 
 ### Consultas (Admin e Gestor)
 
@@ -116,7 +116,7 @@ Todas as consultas aceitam filtro de período e de UVR e respeitam o escopo do p
 - **RNF-06** Access token JWT com validade de 15 minutos e refresh token com validade de 7 dias, ambos configuráveis por variável de ambiente. Os refresh tokens ficam no banco só como hash, com expiração e revogação.
 - **RNF-07** Senhas com no mínimo 8 caracteres, sem regra de composição, guardadas com hash Argon2id.
 - **RNF-08** Tokens de dispositivo gerados com fonte aleatória criptográfica e guardados só como hash.
-- **RNF-09** Segredos (chave do JWT, URL do banco), origens liberadas no CORS, limites e fuso vêm de variáveis de ambiente; nenhum segredo no repositório.
+- **RNF-09** Segredos (chave do JWT, URL do banco), origens liberadas no CORS, limites (incluindo os do bloqueio de login, RN-17) e fuso vêm de variáveis de ambiente; nenhum segredo no repositório.
 
 ### Dados
 - **RNF-10** As tabelas `state` e `city` são carregadas por migração a partir de um arquivo estático do IBGE versionado no repositório (27 UFs e todos os municípios).
@@ -149,7 +149,7 @@ Todas as consultas aceitam filtro de período e de UVR e respeitam o escopo do p
 
 **RN-08 Aceite parcial do lote.** Itens válidos são gravados mesmo que outros do mesmo lote sejam inválidos. São recusados, com motivo, os itens com formato inválido e os itens cujo `trip_id` já pertence a outro dispositivo.
 
-**RN-09 Idempotência.** O UUID é gerado no Pi. Item com UUID já salvo não é gravado de novo e volta na lista de IDs salvos, para o Pi poder apagá-lo da fila.
+**RN-09 Idempotência.** O UUID é gerado no Pi. Item com UUID já salvo não é gravado de novo e volta na lista de IDs salvos, para o Pi poder apagá-lo da fila. Vale para qualquer dispositivo e para UUID repetido no mesmo lote (o primeiro, na ordem do lote, é o gravado). Se o conteúdo for diferente do salvo, aplica-se a RN-21.
 
 **RN-10 UVR do turno.** O turno recebe o dispositivo (pelo token) e a UVR que o dispositivo tem no momento em que o backend recebe o turno pela primeira vez. Trocar a UVR do dispositivo depois não muda turnos já recebidos.
 
@@ -161,9 +161,21 @@ Todas as consultas aceitam filtro de período e de UVR e respeitam o escopo do p
 
 **RN-14 Tipos nos relatórios.** Relatórios, lista e CSV consideram só `success` e `issue`. Os `checkpoint` são pontos do trajeto e são usados só nas rotas.
 
-**RN-15 Posição.** Coleta sem posição fica fora do mapa de calor e das rotas, mas entra nos totais, na lista e no CSV. Checkpoint sem `recorded_at` fica fora da rota, porque não pode ser ordenado (caso não esperado, já que o GPS fornece posição e horário juntos).
+**RN-15 Posição.** Coleta sem posição (incluindo a de posição inválida, RN-22) fica fora do mapa de calor e das rotas, mas entra nos totais, na lista e no CSV. Checkpoint sem `recorded_at` fica fora da rota, porque não pode ser ordenado (caso não esperado, já que o GPS fornece posição e horário juntos).
 
 **RN-16 speed e hdop.** São só armazenados e devolvidos nas consultas, sem filtro nem regra.
+
+**RN-17 Bloqueio de login.** As falhas de login são contadas por e-mail (normalizado em minúsculas), inclusive de e-mail que não existe, para não revelar quais contas existem. Com 5 falhas em 15 minutos, o login daquele e-mail fica bloqueado por 15 minutos, mesmo com a senha certa. Um login com sucesso zera as falhas. Os três valores são configuráveis (RNF-09).
+
+**RN-18 Papel fixo.** O papel (`admin` ou `manager`) é definido na criação do usuário e não muda. Para trocar, cria-se outro usuário.
+
+**RN-19 Nome da UVR.** O nome da UVR é único.
+
+**RN-20 Sempre um Admin ativo.** O Admin não pode desativar a si mesmo, e o último Admin ativo não pode ser desativado. O comando de criação do Admin (RF-04) só funciona quando não existe Admin ativo.
+
+**RN-21 UUID com conteúdo divergente.** Quando chega um item com UUID já salvo e conteúdo diferente do salvo (no mesmo lote ou em outro, de qualquer dispositivo), a coleta salva não muda e a versão recebida é guardada em `collection_conflict`, com os dados brutos, o dispositivo que enviou e o `received_at`. O item volta como salvo (RN-09). Esses registros servem só para diagnóstico no banco; não há endpoint para eles.
+
+**RN-22 Posição bruta.** A latitude e a longitude recebidas são sempre guardadas como vieram em `raw_latitude` e `raw_longitude`. A `position` só é preenchida quando as duas existem e estão na faixa (latitude de -90 a 90, longitude de -180 a 180); senão fica nula e a coleta é tratada como sem posição (RN-15). Esses campos servem para diagnosticar o dispositivo; não há endpoint para eles.
 
 ## 7. Decisões registradas
 
@@ -180,13 +192,62 @@ Lacunas e conflitos entre as fontes resolvidos em 26/12/2026:
 | Exportação | caso de uso: "Exportar relatório" | Backend: CSV das coletas. Frontend: PDF do mapa e das estatísticas |
 | Status do dispositivo | caso de uso: "Monitorar status" | Só os dados brutos do ER |
 
+### 7.1 Decisões de contrato e comportamento
+
+Decisões tomadas na preparação das specs (26/12/2026). As specs citam cada uma pelo ID.
+
+| ID | Tema | Decisão |
+|---|---|---|
+| D-01 | Erros | Formato padrão do FastAPI, `{"detail": "mensagem"}`; mensagens em português. |
+| D-02 | JSON | Campos em snake_case; coordenadas como `latitude` e `longitude`; datas e horas na saída em ISO 8601 UTC. |
+| D-03 | Período das consultas | `date_from` e `date_to` obrigatórios, datas (AAAA-MM-DD) inclusivas no fuso do RNF-11. |
+| D-04 | Filtro de UVR | `uvr_ids` opcional e repetível; sem ele, valem todas as UVRs que o usuário pode ver (RN-01). |
+| D-05 | Status HTTP | 401 sem autenticação válida; 403 sem permissão (papel errado ou UVR não vinculada); 404 recurso inexistente; 409 valor único repetido (e-mail, nome de UVR, identificador de dispositivo) ou operação recusada por regra de negócio (ex.: último Admin, UVR inativa); 422 validação. |
+| D-06 | Desativar e reativar | `POST /{id}/deactivate` e `POST /{id}/activate`. |
+| D-07 | Listas de cadastro | Ordenadas por nome (dispositivos por identificador), com filtro por `active`; usuários também por papel e dispositivos também por UVR. |
+| D-08 | Login | Corpo JSON `{email, password}`; toda falha devolve 401 com a mesma mensagem genérica "E-mail ou senha inválidos". |
+| D-09 | E-mail | Formato validado (pacote `email-validator`); gravado e comparado em minúsculas. |
+| D-10 | Reuso de refresh token | Refresh token já revogado reapresentado: 401 e revogação de todos os refresh tokens do usuário. |
+| D-11 | Logout | Refresh token no corpo, sem exigir access token; idempotente; 204. |
+| D-12 | Access token | JWT HS256 assinado com `JWT_SECRET`; leva só o id e o papel. O usuário é lido do banco a cada requisição: inativo recebe 401 na hora, e as UVRs do gestor vêm do banco. |
+| D-13 | Tokens opacos | Refresh token e token do dispositivo gerados com `secrets.token_urlsafe(32)` e guardados como SHA-256; a busca é direta pelo hash. |
+| D-14 | Usuário atual | `GET /auth/me` devolve id, nome, e-mail, papel e UVRs vinculadas. |
+| D-15 | Senha pelo Admin | O Admin pode redefinir a senha de outro usuário na edição; isso revoga os refresh tokens dele. |
+| D-16 | Vínculos | PUT com a lista completa de UVRs do gestor; gestor inativo pode receber vínculos; a criação do usuário não recebe UVRs. |
+| D-17 | CEP | Aceito com ou sem hífen; gravado com 8 dígitos. |
+| D-18 | UVRs do Gestor | O Gestor lista e consulta as UVRs vinculadas a ele, só leitura. |
+| D-19 | Cidades | Cidades de uma UF em lista completa, ordenada por nome, sem paginação. |
+| D-20 | Reativar dispositivo | O token anterior volta a valer. |
+| D-21 | Lote | Token inválido: 401; dispositivo inativo: 403; lote vazio aceito como contato; lote acima do limite: 413; `last_batch_count` conta todos os itens recebidos. |
+| D-22 | Item recusado | Identificado pelo índice no lote e pelo `id` (quando legível), com código fixo e mensagem. |
+| D-23 | `recorded_at` | Sem fuso, é tratado como UTC; no futuro, é aceito como veio. |
+| D-24 | Mover dispositivo | Não pode ir para UVR inativa (RN-06). |
+| D-25 | Totais por dia | Separados por UVR; aparecem todas as UVRs do filtro ou do escopo, inclusive inativas; dias sem coleta com zero. |
+| D-26 | Lista de coletas | Mostra o nome da UVR e o identificador do dispositivo (também no CSV); mais recentes primeiro. |
+| D-27 | CSV | Separador `;`, UTF-8 com BOM, cabeçalhos em português, datas no fuso do RNF-11. |
+| D-28 | Mapa de calor | Pontos brutos; filtro de tipo opcional, padrão `success` e `issue`. |
+| D-29 | Rotas | Entram os turnos com `started_at` no período; turno sem horário ou sem checkpoint com posição fica de fora. |
+| D-30 | Tamanho do período | Sem limite. |
+| D-31 | Monitoramento | Endpoint próprio `GET /devices/monitoring`, com o contato mais antigo primeiro. |
+| D-32 | Testes | Cada teste de banco roda numa transação desfeita no fim. |
+| D-33 | OpenAPI | Endpoints agrupados por tags; rotas protegidas declaram o esquema Bearer (botão "Authorize" do Swagger); erros de cada endpoint documentados. |
+| D-34 | Tentativa durante o bloqueio | Não conta como falha; o bloqueio não se estende (RN-17). |
+| D-35 | Arquivo do IBGE | CSV `id;nome;uf` gerado uma vez da API pública de localidades do IBGE, com a data de extração no cabeçalho; os ids de `state` e `city` são os códigos do IBGE (RNF-10). |
+| D-36 | Valores no CSV | Números com vírgula decimal; datas no formato `AAAA-MM-DD HH:MM:SS`, sem fuso; tipo em inglês (`success`, `issue`), como no banco. |
+| D-37 | Token de dispositivo inativo | O Admin pode regenerá-lo; o dispositivo continua inativo. |
+| D-38 | Dispositivo sem contato | No monitoramento, os que nunca enviaram lote vêm primeiro. |
+
 ## 8. Alterações no modelo ER
 
 Aplicadas em `docs/banco-de-dados/modelo_er.drawio` e `modelo_er.svg`:
 - removido `app_user.recycling_unit_id`;
 - nova tabela `manager_recycling_unit` (`app_user_id`, `recycling_unit_id`; chave primária composta), para o vínculo N:N gestor–UVR;
 - nova tabela `refresh_token` (`id`, `app_user_id`, `token_hash` único, `expires_at`, `revoked_at` anulável, `created_at`);
-- `trip.started_at` passou a ser anulável.
+- `trip.started_at` passou a ser anulável;
+- `recycling_unit.name` passou a ser único (RN-19);
+- nova tabela `login_attempt` (`id`, `email`, `attempted_at`), para o bloqueio de login (RN-17);
+- novas colunas `collection.raw_latitude` e `collection.raw_longitude` (anuláveis), para a posição bruta (RN-22);
+- nova tabela `collection_conflict` (`id`, `collection_id`, `device_id`, `payload` JSONB, `received_at`), para as versões divergentes (RN-21).
 
 ## 9. Dependências previstas
 
@@ -197,6 +258,7 @@ Dependências do projeto, cada uma ligada a uma decisão acima, aprovadas em 26/
 | API | fastapi, uvicorn |
 | Banco | sqlalchemy[asyncio] (inclui greenlet), asyncpg, geoalchemy2, alembic |
 | Configuração | pydantic-settings |
+| Validação de e-mail | email-validator (D-09) |
 | JWT | pyjwt |
 | Hash de senha | argon2-cffi |
 | Testes | pytest, pytest-asyncio, pytest-cov, httpx |
