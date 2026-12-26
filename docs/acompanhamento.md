@@ -58,7 +58,7 @@ Decisões e ações fora dos RFs que bloqueiam ou afetam o desenvolvimento.
 - [ ] Montar a estrutura base do projeto (FastAPI, Alembic, Docker, pytest, Ruff) na branch `chore/setup-projeto`, antes do primeiro RF (RNF-01 a RNF-05, RNF-14 a RNF-16).
 - [ ] Ativar o CI: o workflow `.github/workflows/ci.yml` (job "Lint e testes") já está pré-configurado, mas só roda de fato quando existirem `requirements.txt` e `requirements-dev.txt`. Ao criar a estrutura base, remover o passo marcado como PROVISÓRIO no workflow.
 - [x] No GitHub: ativar "Allow auto-merge" e deixar só "Allow squash merging" (merge commit e rebase merging desligados; título do squash = título do PR). Aplicado em 26/12/2026.
-- [ ] No GitHub: proteger a `main` com a verificação "Lint e testes" obrigatória, exigindo o CI aprovado para o merge. Sem a verificação obrigatória, o auto-merge não espera os testes.
+- [x] No GitHub: proteger a `main` (ruleset "Proteção da main": PR obrigatório sem aprovação, só squash, verificação "Lint e testes" obrigatória com branch atualizada, sem force push nem exclusão, sem bypass). Criado em 26/12/2026.
 - [x] Instalar e autenticar o GitHub CLI (`gh`), usado para abrir o PR com auto-merge (gh 2.108.0, conta Larilw, protocolo SSH).
 - [ ] Aprovar as dependências propostas: pydantic-settings, pyjwt e argon2-cffi (`requisitos.md`, seção 9).
 - [x] Instalar o Python na máquina de desenvolvimento (RNF-01): Python 3.15.3; projeto migrado de 3.12 para 3.15 em 26/12/2026.
@@ -72,3 +72,4 @@ Decisões e ações fora dos RFs que bloqueiam ou afetam o desenvolvimento.
 | 26/12/2026 | Documento de requisitos e modelo ER atualizado | `a37780e` |
 | 26/12/2026 | Modelo de especificação, acompanhamento e padrão de branches | `7479201` |
 | 26/12/2026 | Workflow de CI pré-configurado (PR #1) | `c438ca4` |
+| 26/12/2026 | Projeto migrado para Python 3.15 (PR #2) | `dfcc70c` |
